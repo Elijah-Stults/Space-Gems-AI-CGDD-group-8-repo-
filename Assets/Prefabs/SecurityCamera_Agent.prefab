@@ -196,7 +196,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: f2dd1fe7049bbc549ace8874d2ddda73, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -262,5 +262,8 @@ MonoBehaviour:
   playerDetected: 0
   redLightActive: 0
   player: {fileID: 1622780521432519305, guid: 75efc51a801a25e479063d47ef68d842, type: 3}
-  securityGuard: {fileID: 5897517449396298413, guid: 68f5ae2f1f478764a9a4f3709dfcf018, type: 3}
+  securityManager: {fileID: 0}
+  observerId: 0
+  reportInterval: 0.2
+  reportTimer: 0
   showAlert: 0

@@ -19,7 +19,13 @@ public class SecurityCameraController : MonoBehaviour
 
     public Transform player;
 
-    public SecurityGuardController securityGuard;
+    public SecurityManagerController securityManager;
+    public int observerId;
+
+    public float reportInterval = 0.2f;
+    public float reportTimer = 0f;
+    private bool wasPlayerDetected = false;
+    private bool hasReportedSighting = false;
 
     Vector3 playerPos;
 
@@ -66,6 +72,26 @@ public class SecurityCameraController : MonoBehaviour
 
         showAlert = redLightActive;
         checkPlayerDetected(detected);
+
+        if(detected && redLightActive && hasReportedSighting)
+        {
+            reportTimer += Time.deltaTime;
+
+            if (reportTimer >= reportInterval)
+            {
+                securityManager.PlayerSpotted(playerPos, observerId);
+                reportTimer = 0f;
+            }
+        }
+
+        if(!detected && wasPlayerDetected && hasReportedSighting)
+        {
+            securityManager.PlayerLost(observerId);
+            hasReportedSighting = false;
+            reportTimer = 0;
+        }
+
+        wasPlayerDetected = detected;
     }
 
     IEnumerator scanningTimer()
@@ -79,7 +105,10 @@ public class SecurityCameraController : MonoBehaviour
             redLightActive = true;
             detectorLight.color = Color.red;
 
-            alertGuard(playerPos); //alerts the security guard with the players Vector3 position
+            securityManager.PlayerSpotted(playerPos, observerId);
+            hasReportedSighting = true;
+            reportTimer = 0f;
+
             showAlert = true;
 
             yield return new WaitForSeconds(alertTimer); //how long the alert will last
@@ -139,12 +168,6 @@ public class SecurityCameraController : MonoBehaviour
     }
 
     //Alerts guard of player detection
-    void alertGuard(Vector3 playerAPos)
-    {
-        securityGuard.playerAlertPos = playerAPos;
-        securityGuard.isAlerted = true;
-    }
-
     private void OnGUI()
     {
         /*
